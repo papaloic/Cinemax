@@ -1,0 +1,133 @@
+{% extends 'base.html.twig' %}
+
+{% block head %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réserver un Spectacle</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{asset('css/account.css')}}">
+</head>
+{% endblock %}
+
+{% block main %}
+    <!-- Main Content -->
+    {{ form_start(form) }}
+        <div class="container py-5">
+            <!-- Page Header -->
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="hero-title animate-fadeInUp">
+                        <i class="bi bi-ticket-detailed"></i> Réserver votre Spectacle
+                    </h1>
+                    <p class="hero-subtitle animate-fadeInUp">
+                        Configurez votre réservation pour le spectacle choisi
+                    </p>
+                </div>
+            </div>
+
+            <!-- Reservation Form -->
+            <div class="row">
+                <div class="col-lg-8">
+                    <!-- Show Info -->
+                    <div class="card mb-4 animate-fadeInUp">
+                        <div class="card-header">
+                            <i class="bi bi-film"></i> Spectacle choisi
+                        </div>
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-md-4">
+                                    <img src="assets/{{spectacle.poster}}" alt="Spectacle" class="img-fluid rounded">
+                                </div>
+                                <div class="col-md-8">
+                                    <h5 class="text-violet">{{ spectacle.libelle }}</h5>
+                                    <p class="mb-1">
+                                        <i class="bi bi-currency-euro"></i> Prix par place: 
+                                        <strong class="text-violet">{{ spectacle.prix }} €</strong>
+                                    </p>
+                                    <p class="mb-1">
+                                        <i class="bi bi-people"></i> Places disponibles: 
+                                        <strong class="text-success">{{ spectacle.getNbRestant() }}</strong>
+                                    </p>
+                                    <p class="mb-0">
+                                        <i class="bi bi-calendar"></i> Date: 
+                                        <strong>{{ spectacle.date ? spectacle.date|date('d/m/Y H:i') : 'Non définie' }}</strong>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- People Selection -->
+                    <div class="card mb-4 animate-fadeInUp">
+                        <div class="card-header">
+                            <i class="bi bi-people-fill"></i> Nombre de personnes
+                        </div>
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <label for="peopleCount" class="form-label">Combien de places souhaitez-vous ?</label>
+                                    <div class="d-flex align-items-center">
+                                        {{ form_row(form.nb_places) }}
+                                            <i class="bi bi-plus"></i>
+                                        </button>
+                                    </div>
+                                    <small class="text-muted">Maximum {{ spectacle.getNbRestant() }} places par réservation</small>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-3 bg-darker rounded">
+                                        <h6 class="text-violet">Calcul du prix</h6>
+                                        <div class="d-flex justify-content-between">
+                                            <span>Prix unitaire:</span>
+                                            <span id="unitPrice">{{ spectacle.prix }} €</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <span>Nombre de places:</span>
+                                            <span id="placeCount">1</span>
+                                        </div>
+                                        <hr class="border-violet">
+                                        <div class="d-flex justify-content-between">
+                                            <strong>Total:</strong>
+                                            <strong id="totalPrice" class="text-violet" style="font-size: 1.2rem;">{{ spectacle.prix }} €</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex gap-3 justify-content-end">
+                        <a href="{{ path('app_user_account', {'id': user.id}) }}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Annuler
+                        </a>
+                        <button type="submit" class="btn btn-primary" id="paymentBtn">
+                            <i class="bi bi-credit-card"></i> Procéder au paiement
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {{ form_end(form) }}
+
+    <!-- Footer -->
+    <footer class="bg-darker mt-5 py-4">
+        {% block footer %}
+            <div class="container text-center">
+                <p class="text-muted mb-0">
+                    © 2025 SpectacleReservation - Tous droits réservés
+                </p>
+            </div>
+        {% endblock %}
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ asset('js/reservation.js') }}"></script>
+{% endblock %}

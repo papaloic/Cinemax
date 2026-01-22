@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        {% block head %}
+            <title>{% block title %}Myspec:Welcome!{% endblock %}</title>
+
+            <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+            <!-- Bootstrap CSS -->
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+            <!-- Bootstrap Icons -->
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+            <!-- Google Fonts -->
+            <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+            {% block style %}<link rel="stylesheet" href="{{ asset('css/base.css') }}">{% endblock %}
+        {% endblock %}
+    </head>
+    <body>
+        <div class="container mt-3">
+            {% for type, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ type }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                {% endfor %}
+            {% endfor %}
+        </div>
+        {% block body %}
+            <header>
+                {% block header %}
+                    <nav>
+                        <div class="logo">Cinemax</div>
+                        <div class="menuP">
+                            <a href="{{url('home')}}">Acceuil</a>
+                            <a href="{{url('spectacles')}}">A venir</a>
+                            <a href="{{url('app_about')}}">A propos</a>
+                        </div>
+                        <div class="connex">
+                            <button class="bttn3 bttn2"><img src="assets/glass_11080892.png" alt=""></button>
+                            <button class="bttn3 bttn2"><img src="assets/exclusive_18220545.png" alt=""></button>
+                            {% if user %}
+                                <button class="bttn3">
+                                    <img src="assets/conexion.png" alt="">
+                                    <a href="{{path('app_account_informations',{id: user.id})}}" target="blank" >{{user.name}}</a>
+                                </button>
+                                <button class="bttn3">
+                                    <img src="assets/conexion.png" alt="">
+                                    <a href="{{path('home')}}" target="blank" >log out</a>
+                                </button>
+                            {% else %}
+                                <button class="bttn3">
+                                    <img src="assets/conexion.png" alt="">
+                                    <a href="{{url('app_connexion')}}" target="blank" >S'identifier</a>
+                                </button>
+                            {% endif %}
+                        </div>
+                    </nav>
+                {% endblock %}
+            </header>
+            <main>
+                {% block main %}
+                    <section class="hero" style="background: url(assets/hero-back.jpg);">
+                        <div class="hero-back">
+                            <div class="hero_M">
+                                <h1>Réservez vos films depuis chez vous</h1>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="presentation2">
+                        <div class="pres-haut">
+                            <h1>Du divertissement comme vous l'aimez</h1>
+                            <button class="bttn3"><a href="{{url('app_about')}}">En savoir plus</a></button>
+                        </div>
+                        <div class="pres-bas">
+                            <div class="avantage">
+                                <img src="assets/ass_films.jpg" alt="">
+                                <h2>Vos films à porté de main</h2>
+                                <p>Découvrez tous les meilleures sélections de films et séries que vous aimez</p>
+                                <a href="{{url('app_about')}}">En savoir plus</a>
+                            </div>
+                            <div class="avantage">
+                                <img src="assets/argent2.png" alt="">
+                                <h2>Prix cadeaux</h2>
+                                <p>Achetez votre bohneur à des prix imbatâbles et profitez de vos meilleurs sélections de films</p>
+                                <a href="{{url('app_about')}}">En savoir plus</a>
+                            </div>
+                            <div class="avantage">
+                                <img src="assets/secu.png" alt="">
+                                <h2>Payement sécurisé</h2>
+                                <p>Téléchargez vos films et séries en toute sécurité. Nos transaction gérées directement depuis votre banque.</p>
+                                <a href="{{url('app_about')}}">En savoir plus</a>
+                            </div>
+                            <div class="avantage">
+                                <img src="assets/smart2.png" alt="">
+                                <h2>Ciné ludique</h2>
+                                <p>Découvrez comment sont réalisés vos films, vos acteurs et réalisateurs préférés</p>
+                                <a href="{{url('app_about')}}">En savoir plus</a>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="pres-produit">
+                        <h1>Actuellement disponible</h1>
+                        {% for spectacle in spectacles %}
+                            <div class="produit">
+                                {% if spectacle.trailer is not empty %}
+                                    <video src="assets/{{spectacle.trailer}}" controls muted poster="assets/{{spectacle.poster}}"></video>
+                                {% else %}
+                                    <video src="assets/{{spectacle.poster}}" controls muted"></video>
+                                {% endif %}
+                                <div class="prod-desc">
+                                    <h3 class="product-title">{{spectacle.libelle}}</h3>
+                                    <p class="product-meta">
+                                        <span class="product-author">Metteur en scène : {{spectacle.getMetteurEnScene()}}</span>
+                                        <span class="product-year">{{spectacle.date|date('d/m/y H:i')}} • {{spectacle.salle}} • {{spectacle.getNombreDePlace()}}</span>
+                                    </p>
+                                    <p class="product-description">
+                                        {{spectacle.description | raw}}
+                                    </p>
+                                    <div class="product-footer">
+                                        <div class="product-price">
+                                            <span class="price-main">{{spectacle.prix}} €</span>
+                                            <span class="price-sub">réservation premium</span>
+                                        </div>
+                                        {% if spectacle.getNombreDePlace() > 0 %}
+                                            {% if user %}
+                                                <button class="btn-buy"><a href="{{path('app_reservation',{uid:user.id,sid:spectacle.id})}}">réserver</a></button>
+                                            {% else %}
+                                                <button class="btn-buy"><a href="{{path('app_inscription')}}">réserver</a></button>                                            
+                                            {% endif %}
+                                        {% else %}
+                                            <button class="btn-buy">complet</button>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        {%endfor%}
+                    </section>
+                    <section class="other_products">
+                        <h1>Découvrez également</h1>
+                        <div class="other_products_M">
+                            {% for other_p in spectacles_bas %}
+                                <div class="other_p" style="background-image: url(assets/{{other_p.poster}});">
+                                    <div class="other_p_h">
+                                        <div class="new">New</div>
+                                        <h2>{{other_p.date|date('d/m/y H:i')}} • {{other_p.salle}} • {{other_p.getNombreDePlace()}}</h2>
+                                    </div>
+                                    <div class="other_p_footer">
+                                        <h2>{{other_p.libelle}}</h2>
+                                        {% if other_p.getNombreDePlace() > 0 %}
+                                            {% if user %}
+                                                <button><a href="{{path('app_reservation',{uid:user.id,sid:other_p.id})}}">réserver</a></button>
+                                            {% else %}
+                                                <button><a href="{{path('app_inscription')}}">réserver</a></button>                                            
+                                            {% endif %}
+                                        {% else %}
+                                            <button>complet</button>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <div class="others-scroll">
+                            <div class="scroller"></div>
+                            <div class="scroller"></div>
+                            <div class="scroller"></div>
+                        </div>
+                        <button class="btn-buy btn-plus">
+                            <a href="{{url('spectacles')}}">Voir plus</a>
+                        </button>
+                    </section>
+                {% endblock %}
+            </main>
+            <footer>
+                {% block footer %}
+                    <h1>Abonnez vous à notre newsletter</h1>
+                    <div class="abonnement">
+                        <label for="email">
+                            Entrez votre e-mail
+                        </label>
+                        <input type="email" name="email" id="email" placeholder="E-mail">
+                        <button type="submit" class="btn-buy">Envoyer</button>
+                    </div>
+                    <div class="end">
+                        <p>&copy; 2025| Ngueuchue loic | Neil Daste | Hiba Bouzidi | Tous droits réservés</p>
+                        <div class="social">
+                            <a href="https://www.facebook.com/"><img src="assets/social1.png" alt=""></a>
+                            <a href="https://www.instagram.com/"><img src="assets/social2.png" alt=""></a>
+                            <a href="https://x.com/"><img src="assets/social3.png" alt=""></a>
+                            <a href="https://www.tiktok.com/en/"><img src="assets/social4.png" alt=""></a>
+                        </div>
+                    </div>
+                {% endblock %}
+            </footer>
+        {% endblock %}
+    </body>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ asset('js/reservation.js') }}"></script>
+</html>

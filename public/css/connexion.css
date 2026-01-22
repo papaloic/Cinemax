@@ -1,0 +1,125 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: url(/assets/img.png);
+    background-size: cover;
+    background-position: center;
+    backdrop-filter: blur(1px);
+    height: 100vh;
+}
+
+header{
+    width: 100%;
+    height: auto;
+    padding: 0 25px;
+    margin-top: 3vh;
+}
+
+header h1{
+    width: 15%;
+    font-size: 35px;
+    line-height: 1.2;
+    font-weight: 800;
+    font-family: 'Times New Roman', Times, serif;
+
+    margin-left: 20px;
+
+    color: transparent;
+    background: #22C1C3;
+    background: radial-gradient(circle, rgba(34, 193, 195, 1) 0%, rgba(185, 189, 92, 1) 64%, rgba(231, 217, 60, 1) 90%, rgba(253, 187, 45, 1) 100%);
+    background-clip: text;
+
+    cursor: default;
+}
+
+.formulaire{
+    width: 460px;
+    background: transparent;
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    height: auto;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid rgba(255,255,255,0.2);;
+}
+
+.formulaire h2{
+    color: #fff;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+
+.input-box{
+    width: 100%;
+    margin: 10px 0;
+    position: relative;
+}
+
+.input-box input{
+    width: 100%;
+    border-radius: 25px;
+    padding: 10px;
+    outline: none;
+    margin-right: 20px;
+    border: 2px solid rgba(255,255,255,0.2);
+    background: transparent;
+}
+
+.icones{
+    position: absolute;
+    width: 25px;
+    right: 15px;
+    bottom: 10px;
+    filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(7490%) hue-rotate(89deg) brightness(98%) contrast(107%);
+    opacity: 85%;
+}
+
+.input-box input::placeholder{
+    color: #fff;
+    font-weight: 600;
+    opacity: 85%;
+}
+
+.user{
+    width: 100%;
+    margin: 25px 0;
+    color: #fff;
+    display: flex;
+    justify-content: space-around;
+    padding: 0 5px;
+}
+
+a{
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.bttn{
+    width: 100%;
+    padding: 10px;
+    border-radius: 25px;
+    outline: none;
+    margin-bottom: 20px;
+    border: 2px solid rgba(0,0,0,0.2);
+}
+
+.bttn:hover{
+    cursor: pointer;
+}
+
+p{
+    margin: 10px 0;
+}

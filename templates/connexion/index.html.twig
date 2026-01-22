@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block head %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>formulaire</title>
+    <link rel="stylesheet" href="{{asset('css/connexion.css')}}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:ital,wght@0,100..900;1,100..900&family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Dosis:wght@200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Public+Sans:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block body %}
+    <header>
+        <h1>
+            MYSPEC
+        </h1>
+    </header>
+    <form class="formulaire" action="/connexion" method="post">
+        {{ form_start(form) }}
+            <h2>Connexion</h2>
+            <div class="input-box">
+                {{form_row(form.email)}}
+                <img src="assets/user-solid-full.svg" alt="" class="icones">
+            </div>
+            <div class="input-box">
+                {{form_row(form.password)}}
+                <img src="assets/lock-solid-full.svg" alt="" class="icones">
+            </div>
+            <div class="user">
+                <label for=""><input type="checkbox" name="" id=""> Se souvenir de moi </label>
+                <a href="">Mot de passe oublié ?</a>
+            </div>
+            <button type="submit" class="bttn">Se connecter</button>
+            <p>Pas de compte ? <a href="{{ path('app_inscription') }}"> Inscription ?</a></p>
+        {{ form_end(form) }}
+    </form>
+{% endblock %}

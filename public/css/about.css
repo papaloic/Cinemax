@@ -1,0 +1,256 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
+a:hover{
+    text-decoration: none;
+    color: inherit;
+}
+
+body {
+    background-color: #25104a;
+    color: #fff;
+}
+
+/* HEADER */
+nav{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: #fff;
+    box-shadow: 0px 14px 34px 14px rgba(0,0,0,0.3);
+    position: fixed;
+    z-index: 20;
+    top: 0;
+}
+
+.logo{
+    width: 15%;
+    font-size: 35px;
+    line-height: 1.2;
+    font-weight: 800;
+    font-family: 'Times New Roman', Times, serif;
+
+    margin-left: 20px;
+
+    color: transparent;
+    background: #22C1C3;
+    background: radial-gradient(circle, rgba(34, 193, 195, 1) 0%, rgba(185, 189, 92, 1) 64%, rgba(231, 217, 60, 1) 90%, rgba(253, 187, 45, 1) 100%);
+    background-clip: text;
+
+    cursor: default;
+}
+
+.menuP{
+    width: 30%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.menuP a{
+    font-size: 20px;
+    text-decoration: none;
+    color: black;
+    font-weight: 800;
+    opacity: 50%;
+    padding: 5px 10px;
+}
+
+.menuP a:hover{
+    opacity: 100%; 
+    text-decoration: underline;
+}
+
+.connex{
+    width: 20%;
+    display: flex;
+    gap: 5px;
+}
+
+.bttn3{
+    height: 50px;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    padding: 10px 15px;
+    border-radius: 20px;
+    color: #fff;
+    border: #fff;
+    font-size: 15px;
+    font-weight: 900;
+    background: #FDBB2D;
+    opacity: 95%;
+
+    transition: 0.5s;
+    cursor: pointer;
+}
+
+.bttn3:active{
+    scale: 0.95;
+}
+
+.bttn3:last-child{
+    box-shadow: 15px 1px 49px -4px rgba(0,0,0,0.1);
+}
+
+.bttn2{
+    border-radius: 48%;
+    transition: 0.5s;
+    filter: brightness(1.05);
+}
+
+.connex button img{
+    width: 20px;
+    height: auto;
+    opacity: 100%;
+}
+
+.connex button:hover{
+    color: black;
+    border: 1px solid black;
+    background-color: #fff;
+    transform: rotate(-2deg) scale(1.05);
+}
+/*Fin Header*/
+
+main{
+    margin-top: 90px;
+    background: radial-gradient(circle at top, #25104a 0, #05030a 55%);
+}
+
+/* ABOUT SECTIONS */
+.about-section {
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 60px;
+    gap: 40px;
+}
+
+.about-section .text {
+    width: 50%;
+}
+
+.about-section h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.about-section p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #ccc;
+}
+
+.about-section .image {
+    width: 50%;
+}
+
+.about-section img {
+    width: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+/*Button-envoyer*/
+
+.btn-buy {
+    border: none;
+    cursor: pointer;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: .9rem;
+    font-weight: 600;
+    letter-spacing: .05em;
+    background: linear-gradient(90deg, #a855f7, #6366f1);
+    color: #fdfcff;
+    box-shadow: 0 12px 25px rgba(129, 140, 248, 0.5);
+    transition: transform .18s, box-shadow .18s, filter .18s;
+}
+
+.btn-buy:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 16px 40px rgba(129, 140, 248, 0.8);
+    filter: brightness(1.05);
+}
+
+.btn-buy:active {
+    transform: translateY(1px) scale(.98);
+    box-shadow: 0 6px 16px rgba(30, 64, 175, 0.9);
+}
+
+/* FOOTER */
+footer{
+    width: 100%;
+    height: auto;
+    background-color: #1e2d37;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 0 5% 0.5% 5%;
+}
+
+footer h1{
+    font-size: 30px;
+    font-weight: 700;
+    color: #f7f7f7;
+    line-height: 1.2em;
+    letter-spacing: 0.15rem;
+    margin-top: 20px;
+    align-self: flex-start;
+}
+
+.abonnement{
+    width: 70%;
+    height: auto;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    align-self: flex-end;
+}
+
+.abonnement label{
+    width: auto;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.abonnement input{
+    width: 40%;
+    height: 2.2rem;
+    border-radius: 25px;
+    padding: 10px;
+    border: 2px solid rgba(255,255,255,0.2);
+}
+
+.abonnement input::placeholder{
+    font-weight: 600;
+    opacity: 75%;
+}
+
+.end{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.social{
+    width: 20%;
+    display: flex;
+    justify-content: end;
+    gap: 5%;
+}

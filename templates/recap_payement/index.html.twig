@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Récapitulatif de réservation{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+
+        <!-- Summary Sidebar -->
+        <div class="col-lg-5">
+            <div class="card resume-card animate-fadeInUp">
+                <div class="card-header">
+                    <i class="bi bi-receipt"></i> Récapitulatif de réservation
+                </div>
+
+                <div class="card-body">
+
+                    <div class="resume-item">
+                        <span class="resume-label">Spectacle :</span>
+                        <span class="resume-value">
+                            {{ reservation.spectacle.libelle }}
+                        </span>
+                    </div>
+
+                    <div class="resume-item">
+                        <span class="resume-label">Date :</span>
+                        <span class="resume-value">
+                            {{ reservation.spectacle.date|date('d/m/Y H:i') }}
+                        </span>
+                    </div>
+
+                    <div class="resume-item">
+                        <span class="resume-label">Nombre de places :</span>
+                        <span class="resume-value">
+                            {{ reservation.nbPlaces }}
+                        </span>
+                    </div>
+
+                    <div class="resume-item">
+                        <span class="resume-label">Prix unitaire :</span>
+                        <span class="resume-value">
+                            {{ reservation.spectacle.prix }} €
+                        </span>
+                    </div>
+
+                    <div class="resume-item">
+                        <span class="resume-label">Client :</span>
+                        <span class="resume-value">
+                            {{ reservation.user.name }}
+                        </span>
+                    </div>
+
+                    <hr class="border-violet">
+
+                    <div class="resume-item">
+                        <span class="resume-label">Total payé :</span>
+                        <span class="resume-total">
+                            {{ reservation.prixTotal }} €
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block head %}
+    <title>About Us</title>
+    <link rel="stylesheet" href="{{asset('css/about.css')}}">
+{% endblock %}
+
+{% block main %}
+    <!-- SECTION 1 -->
+    <section class="about-section">
+        <div class="text">
+            <h2>À propos de notre plateforme</h2>
+            <p>
+                Notre plateforme a été créée pour rendre les films et les séries accessibles à tous. Nous privilégions un contenu de qualité, un accès facile et une expérience cinématographique moderne pour tous les cinéphiles.
+            </p>
+        </div
+        <div class="image">
+            <img src="assets/streaming2.jpg" alt="Cinema">
+        </div>
+    </section
+    <!-- SECTION 2 -->
+    <section class="about-section reverse">
+        <div class="image">
+            <img src="assets/cine-maison.jpg" alt="Streaming">
+        </div
+        <div class="text">
+            <h2>Notre mission</h2>
+            <p>Notre mission est d'offrir une plateforme de streaming de films fiable et agréable,où les utilisateurs peuvent découvrir, regarder et apprécier des films à tout moment et n'importe où.</p>
+        </div>
+    </section>
+{% endblock %}

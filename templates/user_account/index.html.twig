@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block header %}
+    <nav>
+        <div class="logo">MYSPEC</div>
+        <div class="menuP">
+            <a href="{{ url('app_user_account',{id:user.id}) }}">Acceuil</a>
+            <a href="{{ url('spectacles') }}">Spectacles</a>
+            <a href="{{ url('app_about') }}">A propos</a>
+        </div>
+        <div class="connex">
+            <button class="bttn3 bttn2"><img src="assets/glass_11080892.png" alt=""></button>
+            <button class="bttn3 bttn2"><img src="assets/exclusive_18220545.png" alt=""></button>
+            <button class="bttn3">
+                <img src="assets/conexion.png" alt="">
+                <a href="{{path('app_account_informations',{id: user.id})}}" target="blank" >{{user.name}}</a>
+            </button>
+        </div>
+        </button>
+    </nav>
+{% endblock %}

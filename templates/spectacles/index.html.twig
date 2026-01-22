@@ -1,0 +1,611 @@
+{% extends 'base.html.twig' %}
+
+{% block head %}
+    <meta charset="UTF-8">
+     <link rel="stylesheet" href="{{asset('css/spectacles.css')}}">
+    <title>MYSPEC:spectacles</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block main %}
+    <main class="product-section">
+        <div class="container">
+
+            <header class="section-header">
+                <h2>Nos spectacles à la une</h2>   
+            </header>
+            <div class="premiers-produits">
+                <div class="premiers-produits-prod">
+                    <div class="produit">
+                        <video src="assets/chainsaw_man.mp4" controls muted poster="assets/chainsaw_man.jpg"></video>
+                        <div class="prod-desc">
+                            <h3 class="product-title">chainsaw man</h3>
+                            <p class="product-meta">
+                                <span class="product-author">Réalisateur : Ryū Nakayama</span>
+                                <span class="product-year">2025 • Animation action fantésie</span>
+                            </p>
+                            <p class="product-description">
+                                Chainsaw Man suit l'histoire de Denji, un adolescent appauvri qui fait un contrat qui fusionne son corps avec celui de Pochita, le diable de Chainsaw, qui lui accorde la capacité de transformer des parties de son corps en tronçonneuses.
+                            </p>
+                            <div class="product-footer">
+                                <div class="product-price">
+                                    <span class="price-main">4,90 €</span>
+                                    <span class="price-sub"></span>
+                                </div>
+                                <button class="btn-buy">Bientôt disponible</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="produit">
+                        <video src="assets/ça.mp4" controls muted poster="assets/ça2.jpg"></video>
+                        <div class="prod-desc">
+                            <h3 class="product-title">ça</h3>
+                            <p class="product-meta">
+                                <span class="product-author">Réalisateur : Andrés Muschietti</span>
+                                <span class="product-year">2019 • Horreur</span>
+                            </p>
+                            <p class="product-description">
+                                Synopsis. 27 ans après la victoire du Club des Ratés sur Grippe-Sou, le sinistre Clown est de retour pour semer la terreur dans les rues de Derry. Désormais adultes, les membres du Club ont tous quitté la petite ville pour faire leur vie.
+                            </p>
+                            <div class="product-footer">
+                                <div class="product-price">
+                                    <span class="price-main">2,90 €</span>
+                                    <span class="price-sub"></span>
+                                </div>
+                                <button class="btn-buy">Bientôt disponible</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="produit">
+                        <video src="assets/jurassic_word.mp4" controls muted poster="assets/jurassic_word.jpg"></video>
+                        <div class="prod-desc">
+                            <h3 class="product-title">Jurassic world</h3>
+                            <p class="product-meta">
+                                <span class="product-author">Réalisateur : J.A. Bayona</span>
+                                <span class="product-year">2018 • science fiction action aventure</span>
+                            </p>
+                            <p class="product-description">
+                                Le film se déroule trois ans après les événements du parc Jurassic World. Les dinosaures sont redevenus les maîtres d'Isla Nublar, une île au large du Costa Rica. Ils se retrouvent cependant menacés d'extinction lorsque le volcan de l'île, jusque là endormi, s'apprête à entrer en éruption.
+                            </p>
+                            <div class="product-footer">
+                                <div class="product-price">
+                                    <span class="price-main">1,99 €</span>
+                                    <span class="price-sub"></span>
+                                </div>
+                                <button class="btn-buy">Bientôt disponible</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="others-scroll">
+                    <div class="scroller"></div>
+                    <div class="scroller"></div>
+                    <div class="scroller"></div>
+                </div>
+            </div>
+            <h1 class="titre-list">Regardez également</h1>
+            <div class="product-list">      
+                <article class="product-card">
+                    <div class="product-poster">
+                        
+                        <img src="assets/joker.jpg" alt="Affiche du film Joker">
+                       
+                    </div>
+
+                    <div class="product-content">
+                        <h3 class="product-title">Joker</h3>
+                        <p class="product-meta">
+                            <span class="product-author">Réalisateur : Todd Phillips</span>
+                            <span class="product-year">2019 • Drame Thriller</span>
+                        </p>
+                        <p class="product-description">
+                            Arthur Fleck,comédien brisé, s’enfonce inexorablement dans la folie, jusqu’à faire émerger l’icône terrifiante du Joker, symbole de la violence 
+                            dans un Gotham étouffante et cruellement oppressante.
+                        </p>
+                         <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-main">4,99 €</span>
+                                <span class="price-sub"></span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+               
+                <article class="product-card">
+                    <div class="product-poster">
+                        <img src="assets/image copy.png" alt="Affiche du film Inception">
+                        
+                    </div>
+
+                    <div class="product-content">
+                        <h3 class="product-title">Inception</h3>
+                        <p class="product-meta">
+                            <span class="product-author">Réalisateur : Christopher Nolan</span>
+                            <span class="product-year">2010 • Science-fiction</span>
+                        </p>
+                        <p class="product-description">
+                            Dom Cobb infiltre les rêves pour voler des secrets enfouis, mais sa nouvelle mission consiste à implanter une idée dans l’esprit d’un héritier puissant
+                            , une opération risquée aux lourdes conséquences.
+
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-main">5,99 €</span>
+                                <span class="price-sub"></span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                  
+                <article class="product-card">
+                    <div class="product-poster">
+                        <img src="assets/la la land.jpg" alt="Affiche du film La La Land">
+                        
+                    </div>
+
+                    <div class="product-content">
+                        <h3 class="product-title">La La Land</h3>
+                        <p class="product-meta">
+                            <span class="product-author">Réalisateur : Damien Chazelle</span>
+                            <span class="product-year">2016 • Comédie musicale</span>
+                        </p>
+                        <p class="product-description">
+                           Une actrice débutante et un pianiste de jazz cherchent à réaliser leurs rêves à Los Angeles, partagés entre amour, ambition et les sacrifices parfois
+                            douloureux imposés par la quête de la réussite.
+                        </p>
+
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-main">3,99 €</span>
+                                <span class="price-sub"></span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                
+                <article class="product-card">
+                    <div class="product-poster">
+                        <img src="assets/batman the dark knight.jpg" alt="Affiche du film The Dark Knight">
+                       
+                    </div>
+
+                    <div class="product-content">
+                        <h3 class="product-title">The Dark Knight</h3>
+                        <p class="product-meta">
+                            <span class="product-author">Réalisateur : Christopher Nolan</span>
+                            <span class="product-year">2008 • Action Thriller</span>
+                        </p>
+                        <p class="product-description">
+                          Batman affronte le Joker, un criminel imprévisible qui plonge Gotham dans le chaos total , tandis qu’il doit faire face à ses propres limites morales et physiques 
+                          pour tenter de sauver la ville à temps de la destruction.
+                        </p>
+
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-main">6,99 €</span>
+                                <span class="price-sub"></span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-poster">
+                        <img src="assets/image copy 3.png" alt="Affiche du film avatar">
+                       
+                    </div>
+
+                    <div class="product-content">
+                        <h3 class="product-title">Avatar : Feu et cendres</h3>
+                        <p class="product-meta">
+                            <span class="product-author">Réalisateur : James Cameron</span>
+                            <span class="product-year">2025 • Science-fiction Aventure</span>
+                        </p>
+                        <p class="product-description">
+                            Jake Sully et Neytiri font face à une nouvelle tribu Na’vi plus violente, liée au feu et aux cendres, tandis que Pandora est menacée par des conflits internes 
+                            toujours plus destructeurs
+                        </p>
+
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-main">8,99 €</span>
+                                <span class="price-sub"></span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-poster">
+                        <img src="assets/it.jpg" alt="Affiche du film it">
+                       
+                    </div>
+
+                    <div class="product-content">
+                        <h3 class="product-title">Ça</h3>
+                        <p class="product-meta">
+                            <span class="product-author">Réalisateur :  Andy Muschietti</span>
+                            <span class="product-year">2017 •  Horreur Thriller</span>
+                        </p>
+                        <p class="product-description">
+                            Dans la petite ville de Derry, un groupe d’enfants affronte une entité maléfique
+                            et cosmique prenant la forme d’un clown tueur nommé Pennywise, se nourrissant de leurs peurs.
+                        </p>
+
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-main">4,99 €</span>
+                                <span class="price-sub"></span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-poster">
+                        <img src="assets/SPIDER-MAN.jpg" alt="Affiche du film Across the Spider-Verse">
+                       
+                    </div>
+
+                    <div class="product-content">
+                        <h3 class="product-title">Spider-Man : Across the Spider-Verse</h3>
+                        <p class="product-meta">
+                            <span class="product-author">Réalisateur : Joaquim Dos Santos</span>
+                            <span class="product-year">2023 • Animation Action</span>
+                        </p>
+                        <p class="product-description">
+                           Miles Morales voyage à travers le multivers et rencontre différentes versions de Spider-Man.
+                           Mais un conflit idéologique majeur menace l’équilibre des mondes.
+                        </p>
+
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-main">5,99 €</span>
+                                <span class="price-sub"></span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-poster">
+                        <img src="assets/NO WAY HOME.jpg" alt="Affiche du film no way home">
+                        
+                    </div>
+
+                    <div class="product-content">
+                        <h3 class="product-title">Spider-Man :NO WAY HOME</h3>
+                        <p class="product-meta">
+                            <span class="product-author">Réalisateur : Jon Watts</span>
+                            <span class="product-year">2021 • Action Super-héros</span>
+                        </p>
+                        <p class="product-description">
+                            Après la révélation de son identité, Peter Parker affronte des ennemis venus d’autres univers et 
+                            se retrouve contraint de faire un choix dont les conséquences bouleverseront sa vie et celle de ses proches.
+                        </p>
+
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-main">6,99 €</span>
+                                <span class="price-sub"></span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-poster">
+                        <img src="assets/titanic.jpg" alt="Affiche du film titanic">
+                        
+                    </div>
+
+                    <div class="product-content">
+                        <h3 class="product-title">Titanic</h3>
+                        <p class="product-meta">
+                            <span class="product-author">Réalisateur :James Cameron</span>
+                            <span class="product-year">1997 • Drame Romance</span>
+                        </p>
+                        <p class="product-description">
+                            À bord du majestueux paquebot Titanic, Jack et Rose vivent une histoire d’amour intense et passionnée, née malgré les différences sociales, mais rapidement menacée par la tragédie imminente d’un naufrage qui bouleversera à jamais leur destin
+                        </p>
+
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-main">9,99 €</span>
+                                <span class="price-sub"></span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-poster">
+                        <img src="assets/Interstellar.jpg" alt="Affiche du film Interstellar">
+                       
+                    </div>
+
+                    <div class="product-content">
+                        <h3 class="product-title">Interstella</h3>
+                        <p class="product-meta">
+                            <span class="product-author">Réalisateur : Christopher Nolan</span>
+                            <span class="product-year">2014 • Science-fiction Drame</span>
+                        </p>
+                        <p class="product-description">
+                           Un groupe d’astronautes traverse les l’espace dans une mission périlleuse , déterminés à trouver une solution pour sauver l’humanité, gravement menacée par l’épuisement des ressources terrestres
+                            et l’effondrement imminent de la planète.
+
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-main">8,99 €</span>
+                                <span class="price-sub"></span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-poster">
+                        <img src="assets/Alita Battle Angeljpg.jpg" alt="Affiche du film alita battle Angel">
+                        
+                    </div>
+
+                    <div class="product-content">
+                        <h3 class="product-title"> Battle Angel</h3>
+                        <p class="product-meta">
+                            <span class="product-author">Réalisateur : Robert Rodriguez</span>
+                            <span class="product-year">2019 • Science-fiction Action</span>
+                        </p>
+                        <p class="product-description">
+                          Dans un futur dystopique, Alita, une cyborg amnésique, découvre peu à peu ses capacités extraordinaires et se retrouve entraînée vers un destin hors du commun 
+                          et dangereux qui pourrait changer l’équilibre du monde.
+                        </p>
+
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-main">3,99 €</span>
+                                <span class="price-sub"></span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-poster">
+                        <img src="assets/apocalypto.jpg" alt="Affiche du film apocalypto">
+                       
+                    </div>
+
+                    <div class="product-content">
+                        <h3 class="product-title">Apocalypto</h3>
+                        <p class="product-meta">
+                            <span class="product-author">Réalisateur : Mel Gibson</span>
+                            <span class="product-year">2006 • Action Arts martiaux</span>
+                        </p>
+                        <p class="product-description">
+                           Capturé par une civilisation violente de chasseurs, un homme se retrouve plongé dans une lutte désespérée pour survivre et sauver sa famille, évoluant dans une jungle mortelle où chaque pas, chaque bruit 
+                            peuvent signer la frontière entre la vie et la mort.
+                        </p>
+
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-main">2,99 €</span>
+                                <span class="price-sub"></span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                 <article class="product-card">
+                    <div class="product-poster">
+                        <img src="assets/the conjuring.jpg" alt="Affiche du film the conjuring">
+                       
+                    </div>
+
+                    <div class="product-content">
+                        <h3 class="product-title">The conjuring</h3>
+                        <p class="product-meta">
+                            <span class="product-author">Réalisateur : James Wan</span>
+                            <span class="product-year">2013 • Horreur Thriller</span>
+                        </p>
+                        <p class="product-description">
+                            Les enquêteurs paranormaux Ed et Lorraine Warren tentent de sauver une famille
+                            terrorisée par une présence démoniaque.
+                        </p>
+
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-main">5,99 €</span>
+                                <span class="price-sub"></span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                 <article class="product-card">
+                    <div class="product-poster">
+                        <img src="assets/venom.jpg" alt="Affiche du film venom">
+                        
+                    </div>
+
+                    <div class="product-content">
+                        <h3 class="product-title">Venom</h3>
+                        <p class="product-meta">
+                            <span class="product-author">Réalisateur : Ruben Fleischer</span>
+                            <span class="product-year">2024 • Action Science-fiction</span>
+                        </p>
+                        <p class="product-description">
+                            Un journaliste fusionne avec une entité extraterrestre incontrôlable, donnant naissance
+                             à un anti-héros .
+                        </p>
+
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-main">5,99 €</span>
+                                <span class="price-sub"></span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                 <article class="product-card">
+                    <div class="product-poster">
+                        <img src="assets/world war z.jpg" alt="Affiche du film world war z">
+                        
+                    </div>
+
+                    <div class="product-content">
+                        <h3 class="product-title">World war z</h3>
+                        <p class="product-meta">
+                            <span class="product-author">Réalisateur : Marc Forster</span>
+                            <span class="product-year">2013 • Action / Science-fiction</span>
+                        </p>
+                        <p class="product-description">
+                            Un ancien enquêteur de l’ONU parcourt le monde pour comprendre et stopper
+                            une pandémie menaçant l’humanité.
+
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-main">6,99 €</span>
+                                <span class="price-sub"></span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                 <article class="product-card">
+                    <div class="product-poster">
+                        <img src="assets/planete des singe.jpg" alt="Affiche du film planete des singes">
+                        
+                    </div>
+
+                    <div class="product-content">
+                        <h3 class="product-title">planete des singes</h3>
+                        <p class="product-meta">
+                            <span class="product-author">Réalisateur : Matt Reeves</span>
+                            <span class="product-year">2017 • Science-fiction / Action</span>
+                        </p>
+                        <p class="product-description">
+                           Les singes menés par César affrontent l’humanité dans une guerre décisive 
+                           qui déterminera l’avenir de la planète.
+                        </p>
+
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-main">3,99 €</span>
+                                <span class="price-sub"></span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                 <article class="product-card">
+                    <div class="product-poster">
+                        <img src="assets/ong bak2.jpg" alt="Affiche du film ong bak2">
+                        
+                    </div>
+
+                    <div class="product-content">
+                        <h3 class="product-title">Ong bak2</h3>
+                        <p class="product-meta">
+                            <span class="product-author">Réalisateur : Tony Jaa</span>
+                            <span class="product-year">2008 • Action Arts martiaux</span>
+                        </p>
+                        <p class="product-description">
+                            Trahi et laissé pour mort, un jeune guerrier apprend les arts martiaux ancestraux 
+                            afin de se venger et reprendre son honneur.
+                        </p>
+
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-main">4,99 €</span>
+                                <span class="price-sub"></span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                 <article class="product-card">
+                    <div class="product-poster">
+                        <img src="assets/i am legend.jpg" alt="Affiche du film i am legend">
+                        
+                    </div>
+
+                    <div class="product-content">
+                        <h3 class="product-title">I am legend</h3>
+                        <p class="product-meta">
+                            <span class="product-author">Réalisateur :Francis Lawrence</span>
+                            <span class="product-year">2007 • Science-fiction / Drame</span>
+                        </p>
+                        <p class="product-description">
+                            Dernier survivant à New York un scientifique lutte contre des créatures
+                            tout en cherchant un remède à l’humanité.
+                        </p>
+
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-main">6,99 €</span>
+                                <span class="price-sub"></span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                 <article class="product-card">
+                    <div class="product-poster">
+                        <img src="assets/creed.jpg" alt="Affiche du film creed">
+
+                    </div>
+
+                    <div class="product-content">
+                        <h3 class="product-title">Creed</h3>
+                        <p class="product-meta">
+                            <span class="product-author">Réalisateur :  Ryan Coogler</span>
+                            <span class="product-year">2015 • Drame Sport</span>
+                        </p>
+                        <p class="product-description">
+                            Adonis Creed tente de s’imposer sur le ring en affrontant son héritage et ses
+                             propres démons sous l’œil de son maitre ,coach , mentor et pere Rocky Balboa.
+                        </p>
+
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-main">7,99 €</span>
+                                <span class="price-sub"></span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                 <article class="product-card">
+                    <div class="product-poster">
+                        <img src="assets/avenger end game.jpg" alt="Affiche du film avenger end game">
+                        
+                    </div>
+
+                    <div class="product-content">
+                        <h3 class="product-title">Avengers : Endgame</h3>
+                        <p class="product-meta">
+                            <span class="product-author">Réalisateur : Anthony & Joe Russo</span>
+                            <span class="product-year">2019 • Action Science-fiction</span>
+                        </p>
+                        <p class="product-description">
+                            Les Avengers restants s’unissent pour une ultime mission visant à inverser
+                            les conséquences dévastatrices causées par Thanos.
+                        </p>
+
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-main">8,99 €</span>
+                                <span class="price-sub"></span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </main>
+{% endblock %}

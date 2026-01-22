@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello InscriptionController!{% endblock %}
+{% block style %}<link rel="stylesheet" href="{{ asset('css/inscription.css') }}">{% endblock %}
+
+{% block body %}
+    <header>
+        <h1>
+            MYSPEC
+        </h1>
+    </header>
+    <div class="conteneur1">
+        <div class="main">
+            {{ form_start(form) }}
+                {{form_row(form.email)}}
+                {{form_row(form.password)}}
+                {{form_row(form.name)}}
+                <div class="submit">{{form_row(form.s_inscrire)}}</div>
+            {{ form_end(form) }}
+            <div class="already">
+                <span>Déjà un compte ?<strong><a href="{{url('app_connexion')}}">Connexion</a></strong></span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
